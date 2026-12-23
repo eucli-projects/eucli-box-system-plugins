@@ -1,0 +1,12 @@
+{
+  "$comment": "eucli-box-system-plugins 仓库动作清单（eucli-run.json），默认工作目录为仓库根目录。",
+  "actions": {
+    "vet": "go vet ./system-plugins/...",
+    "test": "go test -count=1 ./system-plugins/...",
+    "test-race": "go test -count=1 -race ./system-plugins/...",
+    "package-time-plugin": "node .dev-tools/release-plugin.mjs --id time-plugin --offline-only",
+    "package-weather-plugin": "node .dev-tools/release-plugin.mjs --id weather-plugin --offline-only",
+    "package-system-info-plugin": "node .dev-tools/release-plugin.mjs --id system-info-plugin --offline-only",
+    "verify-fast": "pwsh -NoProfile -NonInteractive -Command \"$m = Get-Content -Raw eucli-run.json | ConvertFrom-Json; foreach ($n in @('vet','test')) { $s = $m.actions.$n; if (-not $s) { Write-Error ('unknown action: ' + $n); exit 1 }; $c = if ($s -is [string]) { $s } else { $s.command }; $p = [System.Diagnostics.ProcessStartInfo]::new('cmd.exe'); $p.Arguments = '/d /c ' + $c; $p.UseShellExecute = $false; $r = [System.Diagnostics.Process]::Start($p); $r.WaitForExit(); if ($r.ExitCode -ne 0) { exit $r.ExitCode } }\""
+  }
+}
