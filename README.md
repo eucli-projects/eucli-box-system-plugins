@@ -58,4 +58,4 @@ gh workflow run release.yml -f artifact_id=<plugin-id>
 node <eucli-box-release-workflows>/bin/box-release.mjs --core <release-workflows> --repo . --kind plugin --id <plugin-id> --dry-run
 ```
 
-<!-- edm-dep: eucli-run.json @ 7147aa4b7143 -->
+<!-- edm-dep: eucli-run.json @ ca46a4086a09 -->
