@@ -6,7 +6,7 @@
 
 - **源码与 Release 资产**：本仓库维护全部官方系统插件的独立 Go 源码、版本变更日志与 GitHub Releases 压缩包资产（tag 格式 `<id>/v<version>`）。
 - **统一发布索引**：全部版本目录与下载地址索引统一维护在独立纯索引仓库 [eucli-projects/eucli-box-series-release](https://github.com/eucli-projects/eucli-box-series-release) 的 `release-catalog/index.json` 中，本仓库不再保存 `release-catalog/`。
-- **统一发布引擎**：默认通过 `.github/workflows/release.yml` 触发云端发布，底层复用 `eucli-projects/release-workflows/.github/workflows/release-box-artifact.yml@main` 完成测试、只读源码构包、本仓 Release 上传与索引仓原子更新。
+- **统一发布引擎**：默认通过 `.github/workflows/release.yml` 触发云端发布，底层复用 `eucli-projects/eucli-box-release-workflows/.github/workflows/release-box-artifact.yml@main` 完成测试、只读源码构包、本仓 Release 上传与索引仓原子更新。
 
 ## 目录结构
 
@@ -47,12 +47,12 @@ gh workflow run release.yml -f artifact_id=<plugin-id> -f dry_run=true
 gh workflow run release.yml -f artifact_id=<plugin-id>
 ```
 
-工作流底层调用 `eucli-projects/release-workflows/.github/workflows/release-box-artifact.yml@main`，成品发布至本仓 GitHub Releases 并原子更新 [eucli-projects/eucli-box-series-release](https://github.com/eucli-projects/eucli-box-series-release) 的 `release-catalog/index.json`（组织公开仓自动继承 `INDEX_REPO_TOKEN`）。
+工作流底层调用 `eucli-projects/eucli-box-release-workflows/.github/workflows/release-box-artifact.yml@main`，成品发布至本仓 GitHub Releases 并原子更新 [eucli-projects/eucli-box-series-release](https://github.com/eucli-projects/eucli-box-series-release) 的 `release-catalog/index.json`（组织公开仓自动继承 `INDEX_REPO_TOKEN`）。
 
 ### 可选方式（本地发布）
 
-仅在明确要求本地执行时，使用同一套零依赖引擎 `eucli-projects/release-workflows`：
+仅在明确要求本地执行时，使用同一套零依赖域发布引擎 `eucli-projects/eucli-box-release-workflows`（配合 Layer-1 核心仓 `eucli-projects/release-workflows`）：
 
 ```powershell
-node <release-workflows>/bin/release.mjs box-artifact --repo . --kind plugin --id <plugin-id> --dry-run
+node <eucli-box-release-workflows>/bin/box-release.mjs --core <release-workflows> --repo . --kind plugin --id <plugin-id> --dry-run
 ```
