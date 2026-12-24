@@ -10,7 +10,7 @@
 
 ## 场景速查
 
-- **改动快速验证**：运行 `eucli-run run eucli-box-system-plugins verify-fast`（依次执行 `vet` 与 `test`）；涉及并发逻辑时另跑 `eucli-run run eucli-box-system-plugins test-race`。
+- **改动快速验证**：运行 `eucli-run run eucli-box-system-plugins verify-fast`（依次执行 `vet`、`test` 与 `doc-check`；也可单独运行 `doc-check` 执行 `edm check --strict .`，对应云端 `.github/workflows/doc-check.yml` 门禁）；涉及并发逻辑时另跑 `eucli-run run eucli-box-system-plugins test-race`。
 - **排查或新增单个插件**：每个系统插件彻底自包含（零共享底座），先查 [系统插件区](system-plugins/README.md) 与对应插件说明，定向单测跑 `go test -count=1 ./system-plugins/<plugin-id>/...`。
 - **发布单个插件**：默认触发 `.github/workflows/release.yml`（预演加 `-f dry_run=true`），自动完成单测、构包、Release 上传与统一索引更新。
 
@@ -27,7 +27,10 @@
 ## 本地验证
 
 ```powershell
-# 运行全部系统插件单元测试
+# 快速验证（依次执行 vet、test 与 doc-check）
+eucli-run run eucli-box-system-plugins verify-fast
+
+# 仅运行全部系统插件单元测试
 go test -count=1 ./system-plugins/...
 ```
 
