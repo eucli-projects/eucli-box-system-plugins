@@ -4,6 +4,7 @@
     "vet": "go vet ./system-plugins/...",
     "test": "go test -count=1 ./system-plugins/...",
     "test-race": "go test -count=1 -race ./system-plugins/...",
-    "verify-fast": "pwsh -NoProfile -NonInteractive -Command \"$m = Get-Content -Raw eucli-run.json | ConvertFrom-Json; foreach ($n in @('vet','test')) { $s = $m.actions.$n; if (-not $s) { Write-Error ('unknown action: ' + $n); exit 1 }; $c = if ($s -is [string]) { $s } else { $s.command }; $p = [System.Diagnostics.ProcessStartInfo]::new('cmd.exe'); $p.Arguments = '/d /c ' + $c; $p.UseShellExecute = $false; $r = [System.Diagnostics.Process]::Start($p); $r.WaitForExit(); if ($r.ExitCode -ne 0) { exit $r.ExitCode } }\""
+    "doc-check": "edm check --strict .",
+    "verify-fast": "pwsh -NoProfile -NonInteractive -Command \"$m = Get-Content -Raw eucli-run.json | ConvertFrom-Json; foreach ($n in @('vet','test','doc-check')) { $s = $m.actions.$n; if (-not $s) { Write-Error ('unknown action: ' + $n); exit 1 }; $c = if ($s -is [string]) { $s } else { $s.command }; $p = [System.Diagnostics.ProcessStartInfo]::new('cmd.exe'); $p.Arguments = '/d /c ' + $c; $p.UseShellExecute = $false; $r = [System.Diagnostics.Process]::Start($p); $r.WaitForExit(); if ($r.ExitCode -ne 0) { exit $r.ExitCode } }\""
   }
 }
