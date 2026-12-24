@@ -20,9 +20,9 @@ import { fileURLToPath } from 'node:url'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = path.resolve(__dirname, '..')
 
-const RELEASE_REPO = 'noelle-silva/eucli-box-system-plugins'
+const RELEASE_REPO = 'eucli-projects/eucli-box-system-plugins'
 const RELEASE_REPO_URL = `https://github.com/${RELEASE_REPO}`
-const INDEX_REPO = 'noelle-silva/eucli-box-series-release'
+const INDEX_REPO = 'eucli-projects/eucli-box-series-release'
 const OFFICIAL_SOURCE = `https://github.com/${INDEX_REPO}`
 const PLATFORM = 'windows-x64'
 const SEMVER_STRICT = /^\d+\.\d+\.\d+$/

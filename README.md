@@ -5,7 +5,7 @@
 ## 职责边界
 
 - **源码与 Release 资产**：本仓库维护全部官方系统插件的独立 Go 源码、版本变更日志与 GitHub Releases 压缩包资产（tag 格式 `<id>/v<version>`）。
-- **统一发布索引**：全部版本目录与下载地址索引统一维护在独立纯索引仓库 [noelle-silva/eucli-box-series-release](https://github.com/noelle-silva/eucli-box-series-release) 的 `release-catalog/index.json` 中，本仓库不再保存 `release-catalog/`。
+- **统一发布索引**：全部版本目录与下载地址索引统一维护在独立纯索引仓库 [eucli-projects/eucli-box-series-release](https://github.com/eucli-projects/eucli-box-series-release) 的 `release-catalog/index.json` 中，本仓库不再保存 `release-catalog/`。
 - **发布事务引擎**：发布脚本 `.dev-tools/release-plugin.mjs` 只负责只读源码构建、离线校验与临时目录封包，远端 Release 上传与索引仓原子更新完全委托无状态 `eucli-release publish`。
 
 ## 目录结构
