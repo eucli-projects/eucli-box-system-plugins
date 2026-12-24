@@ -6,14 +6,17 @@
 
 - **源码与 Release 资产**：本仓库维护全部官方系统插件的独立 Go 源码、版本变更日志与 GitHub Releases 压缩包资产（tag 格式 `<id>/v<version>`）。
 - **统一发布索引**：全部版本目录与下载地址索引统一维护在独立纯索引仓库 [eucli-projects/eucli-box-series-release](https://github.com/eucli-projects/eucli-box-series-release) 的 `release-catalog/index.json` 中，本仓库不再保存 `release-catalog/`。
-- **发布事务引擎**：发布脚本 `.dev-tools/release-plugin.mjs` 只负责只读源码构建、离线校验与临时目录封包，远端 Release 上传与索引仓原子更新完全委托无状态 `eucli-release publish`。
+- **统一发布引擎**：默认通过 `.github/workflows/release.yml` 触发云端发布，底层复用 `eucli-projects/release-workflows/.github/workflows/release-box-artifact.yml@main` 完成测试、只读源码构包、本仓 Release 上传与索引仓原子更新。
 
 ## 目录结构
 
+详见 [系统插件清单](system-plugins/README.md)：
+
 ```text
 eucli-box-system-plugins/
-├── .dev-tools/
-│   └── release-plugin.mjs        # 插件构建、离线校验、本地货架导出与发布入口
+├── .github/
+│   └── workflows/
+│       └── release.yml           # 系统插件云端发布工作流入口
 ├── system-plugins/
 │   ├── system-info-plugin/       # 系统与平台信息占位符插件
 │   ├── time-plugin/              # 当前时间占位符插件
@@ -23,21 +26,33 @@ eucli-box-system-plugins/
 └── README.md
 ```
 
-## 常用命令
+## 本地验证
 
 ```powershell
 # 运行全部系统插件单元测试
-go test ./system-plugins/...
+go test -count=1 ./system-plugins/...
+```
 
-# 离线构建并校验单个系统插件成品包（零仓库污染）
-node .dev-tools/release-plugin.mjs --id time-plugin --offline-only
+## 正式发布
 
-# 导出到本地货架目录（<shelf>/<id>/<version>/）
-node .dev-tools/release-plugin.mjs --id time-plugin --local-shelf <shelf-dir>
+### 默认方式（云端发布）
 
+通过 GitHub Actions 手动触发 `.github/workflows/release.yml`：
+
+```powershell
 # 预演远端发布与统一索引更新（不修改 GitHub）
-node .dev-tools/release-plugin.mjs --id time-plugin --dry-run
+gh workflow run release.yml -f artifact_id=<plugin-id> -f dry_run=true
 
-# 正式发布到本仓 Release 并原子更新 eucli-box-series-release 索引
-node .dev-tools/release-plugin.mjs --id time-plugin
+# 正式发布至本仓 GitHub Releases 并原子更新统一索引
+gh workflow run release.yml -f artifact_id=<plugin-id>
+```
+
+工作流底层调用 `eucli-projects/release-workflows/.github/workflows/release-box-artifact.yml@main`，成品发布至本仓 GitHub Releases 并原子更新 [eucli-projects/eucli-box-series-release](https://github.com/eucli-projects/eucli-box-series-release) 的 `release-catalog/index.json`（组织公开仓自动继承 `INDEX_REPO_TOKEN`）。
+
+### 可选方式（本地发布）
+
+仅在明确要求本地执行时，使用同一套零依赖引擎 `eucli-projects/release-workflows`：
+
+```powershell
+node <release-workflows>/bin/release.mjs box-artifact --repo . --kind plugin --id <plugin-id> --dry-run
 ```
