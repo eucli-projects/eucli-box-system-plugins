@@ -8,23 +8,21 @@
 - **统一发布索引**：全部版本目录与下载地址索引统一维护在独立纯索引仓库 [eucli-projects/eucli-box-series-release](https://github.com/eucli-projects/eucli-box-series-release) 的 `release-catalog/index.json` 中，本仓库不再保存 `release-catalog/`。
 - **统一发布引擎**：默认通过 `.github/workflows/release.yml` 触发云端发布，底层复用 `eucli-projects/eucli-box-release-workflows/.github/workflows/release-box-artifact.yml@main` 完成测试、只读源码构包、本仓 Release 上传与索引仓原子更新。
 
-## 目录结构
+## 场景速查
 
-详见 [系统插件清单](system-plugins/README.md)：
+- **改动快速验证**：运行 `eucli-run run eucli-box-system-plugins verify-fast`（依次执行 `vet` 与 `test`）；涉及并发逻辑时另跑 `eucli-run run eucli-box-system-plugins test-race`。
+- **排查或新增单个插件**：每个系统插件彻底自包含（零共享底座），先查 [系统插件区](system-plugins/README.md) 与对应插件说明，定向单测跑 `go test -count=1 ./system-plugins/<plugin-id>/...`。
+- **发布单个插件**：默认触发 `.github/workflows/release.yml`（预演加 `-f dry_run=true`），自动完成单测、构包、Release 上传与统一索引更新。
 
-```text
-eucli-box-system-plugins/
-├── .github/
-│   └── workflows/
-│       └── release.yml           # 系统插件云端发布工作流入口
-├── system-plugins/
-│   ├── system-info-plugin/       # 系统与平台信息占位符插件
-│   ├── time-plugin/              # 当前时间占位符插件
-│   └── weather-plugin/           # 和风天气占位符插件
-├── eucli-run.json                # 仓库动作清单
-├── go.mod
-└── README.md
-```
+## 完整总目录
+
+### 一、官方系统插件（[系统插件区](system-plugins/README.md)）
+
+| 插件 | 干嘛的 | 什么时候翻阅 |
+| --- | --- | --- |
+| [system-info-plugin](system-plugins/system-info-plugin/README.md) | 非长驻系统与平台运行信息占位符插件（`system_info`） | 修改系统信息采集项、隐私开关或配置说明时 |
+| [time-plugin](system-plugins/time-plugin/README.md) | 非长驻当前时间文本占位符插件（`time`） | 修改时间格式、时区选项或排查取值失败时 |
+| [weather-plugin](system-plugins/weather-plugin/README.md) | 常驻和风天气占位符插件（`weather_detail` / `weather_Brief`，30 分钟缓存刷新） | 修改和风天气接口、预报展示或缓存刷新行为时 |
 
 ## 本地验证
 
@@ -56,3 +54,5 @@ gh workflow run release.yml -f artifact_id=<plugin-id>
 ```powershell
 node <eucli-box-release-workflows>/bin/box-release.mjs --core <release-workflows> --repo . --kind plugin --id <plugin-id> --dry-run
 ```
+
+<!-- edm-dep: eucli-run.json @ 7147aa4b7143 -->
