@@ -29,7 +29,7 @@
 | 模块 / 工具 | 干嘛的 | 什么时候翻阅 |
 | --- | --- | --- |
 | [共享支撑底座 (`common/`)](.dev-tools/common/README.md) | 零依赖公共支撑：自隔离会话、进程树回收、哨兵目录、零污染守卫、造数引擎、CI 路由与预览原语 | 扩展新验证原子、接入业务造数主题或编写隔离实机工具时 |
-| [跨平台动作执行器 (`run-actions`)](.dev-tools/cmd/run-actions/README.md) | 读取 `eucli-run.json` 顺序编排薄封装动作，防循环依赖并跨平台透传退出码 | 维护组合验证入口或排查动作串行调度时 |
+| [跨平台动作执行器 (`run-actions`)](.dev-tools/cmd/run-actions/README.md) | 读取 `eucli-run.json` 顺序或有界并行编排薄封装动作，防循环依赖并跨平台透传退出码 | 维护组合验证入口或排查动作调度时 |
 | [云端 CI 路由器 (`ci-route`)](.dev-tools/cmd/ci-route/README.md) | 将 `verify-all` / `verify-instances` 默认路由到 GitHub Actions 云端 CI 并保留 `*-local` 兜底 | 调整云端验证路由、排查未推送拦截或离线兜底时 |
 | [测试数据生成器 (`eucli-testdata`)](.dev-tools/cmd/eucli-testdata/README.md) | 测试数据即代码：必备基底 + 主题原子 + 预设 + 冻结故障样本，外部目录注入与安全回收 | 生成确定性隔离数据、扩展业务主题或排查目标目录守卫时 |
 
@@ -95,4 +95,4 @@ gh workflow run release.yml -f artifact_id=<plugin-id>
 node <eucli-box-release-workflows>/bin/box-release.mjs --core <release-workflows> --repo . --kind plugin --id <plugin-id> --dry-run
 ```
 
-<!-- edm-dep: eucli-run.json @ c19ef3e36d0e -->
+<!-- edm-dep: eucli-run.json @ b14ee442c46a -->
