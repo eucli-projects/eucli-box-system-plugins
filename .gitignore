@@ -4,6 +4,7 @@
 *.out
 dist/
 .tmp/
+.ci-logs/
 
 # Local runtime state & secrets
 data/
